@@ -1,0 +1,275 @@
+{
+	"info": {
+		"name": "Talenavi Fullstack Test",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Auth (Bonus)",
+			"item": [
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"admin@talenavi.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/login",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Test User\",\n    \"email\": \"testuser@talenavi.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/register",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"register"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Backend Requirements",
+			"item": [
+				{
+					"name": "API Create Todo List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Presentasi Technical Test\",\n    \"assignee\": \"John Doe\",\n    \"due_date\": \"2026-12-31\",\n    \"priority\": \"high\"\n}"
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/todos",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"todos"
+							]
+						}
+					}
+				},
+				{
+					"name": "API Get Todo List to Generate Excel Report",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/todos/export?status=pending,in_progress&priority=high,medium&start=2026-01-01&end=2026-12-31",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"todos",
+								"export"
+							],
+							"query": [
+								{
+									"key": "title",
+									"value": "Test",
+									"disabled": true
+								},
+								{
+									"key": "assignee",
+									"value": "John,Doe",
+									"disabled": true
+								},
+								{
+									"key": "status",
+									"value": "pending,in_progress"
+								},
+								{
+									"key": "priority",
+									"value": "high,medium"
+								},
+								{
+									"key": "start",
+									"value": "2026-01-01"
+								},
+								{
+									"key": "end",
+									"value": "2026-12-31"
+								},
+								{
+									"key": "min",
+									"value": "0",
+									"disabled": true
+								},
+								{
+									"key": "max",
+									"value": "10",
+									"disabled": true
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "API List Todos (Helper)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/todos",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"todos"
+							]
+						}
+					}
+				},
+				{
+					"name": "API Edit Todo (Helper)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Presentasi Technical Test - Selesai\",\n    \"due_date\": \"2026-12-31\",\n    \"status\": \"completed\",\n    \"time_tracked\": 2.5\n}"
+						},
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/todos/1",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"todos",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "API Delete Todo (Helper)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "http://127.0.0.1:8000/api/todos/1",
+							"protocol": "http",
+							"host": [
+								"127",
+								"0",
+								"0",
+								"1"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"todos",
+								"1"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
